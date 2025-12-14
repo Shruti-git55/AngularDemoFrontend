@@ -1,0 +1,65 @@
+<div class="container">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0 fw-normal">Current Labels</h5>
+  </div>
+
+  <!-- Empty State -->
+  @if (labels().length === 0) {
+  <div class="text-muted text-center py-4">
+    No labels yet
+  </div>
+  }
+
+  <!-- Labels List -->
+  <div class="list-group">
+    @for (label of labels(); track $index) {
+    <div class="list-group-item">
+
+      <div class="d-flex justify-content-between align-items-center">
+
+        <!-- Left Section -->
+        <div class="d-flex align-items-center gap-2">
+
+          <!-- Color Indicator -->
+          <span class="label-color-dot" [style.background-color]="label.color">
+          </span>
+
+          <!-- Label Info -->
+          <div>
+            <div class="fw-semibold">{{ label.name }}</div>
+            <div class="text-muted small">
+              {{ label.description || '—' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-inline-flex align-items-center border border-danger rounded">
+
+          <button type="button" class="btn btn-sm btn-outline-danger border-0 rounded-start" (click)="edit(label)">
+            <i class="bi bi-pencil-square"></i>
+          </button>
+
+          <div class="vr"></div>
+
+          <button type="button" class="btn btn-sm btn-outline-danger border-0 rounded-end" (click)="remove(label)">
+            <i class="bi bi-trash-fill"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+    }
+  </div>
+
+  <!-- Form Section -->
+  <div class="mt-4">
+    <app-label-form [label]="selected" (close)="onClose($event)">
+    </app-label-form>
+  </div>
+
+</div>

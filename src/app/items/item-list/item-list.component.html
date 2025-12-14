@@ -1,0 +1,89 @@
+<div class="d-flex flex-column h-100">
+  <!-- Label & Filter Actions -->
+  <div class="card p-3 m-3">
+    <div class="row align-items-center">
+  
+      <!-- Left: Label Actions -->
+      <div class="col-md-6 mb-3 mb-md-0">
+        <h6 class="mb-3 fw-normal">Label Actions</h6>
+  
+        <!-- Add Label -->
+        <div class="btn-group me-2">
+          <button class="btn btn-danger btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown"
+            [disabled]="!hasRowSelection()">
+            <i class="bi bi-plus-circle me-1"></i>
+            Add Label
+          </button>
+  
+          <ul class="dropdown-menu">
+            @for (label of labels(); track $index) {
+            <li>
+              <button class="dropdown-item" type="button" (click)="assignLabelToSelected(label)">
+                <span class="label-dot" [style.background-color]="label.color"></span>
+                {{ label.name }}
+              </button>
+            </li>
+            }
+          </ul>
+        </div>
+  
+        <!-- Remove Label -->
+        <div class="btn-group">
+          <button class="btn btn-light btn-sm border dropdown-toggle d-flex align-items-center gap-1" type="button"
+            data-bs-toggle="dropdown" [disabled]="!hasRowSelection()">
+            <i class="bi bi-dash-circle-fill text-secondary"></i>
+            Remove Label
+          </button>
+  
+          <ul class="dropdown-menu">
+            @for (label of labels(); track $index) {
+            <li>
+              <button class="dropdown-item" type="button" (click)="removeLabelFromSelected(label)">
+                <span class="label-dot" [style.background-color]="label.color"></span>
+                {{ label.name }}
+              </button>
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+  
+      <!-- Right: Filter by Label -->
+      <div class="col-md-6">
+        <h6 class="mb-3 fw-normal">Filter by Label</h6>
+  
+        <div class="d-flex flex-wrap gap-1">
+          @for (label of labels(); track $index) {
+          <span class="badge rounded-pill px-3 py-2 label-badge" [style.background-color]="label.color"
+            (click)="filterByLabel(label)">
+            {{ label.name }}
+          </span>
+          }
+  
+          <!-- Clear Filter -->
+          <span class="badge rounded-pill px-3 py-2 bg-secondary clear-filter" [class.disabled]="!isLabelFilterApplied()"
+            [class.inactive]="!isLabelFilterApplied()" (click)="clearFilter()">
+            <i class="bi bi-x me-1"></i>
+            Clear Filters
+          </span>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  
+  <!-- AG Grid -->
+  <div class="card p-3 m-3 h-100">
+    <div class="ag-theme-quartz grid-container">
+      <ag-grid-angular 
+        class="w-100 h-100"
+        [columnDefs]="columnDefs" 
+        [rowData]="rowData" 
+        [gridOptions]="gridOptions"
+        [pagination]="true"
+        [paginationPageSize]="10"
+        [paginationPageSizeSelector]="[10, 20, 50]"
+        (gridReady)="onGridReady($event)" />
+    </div>
+  </div>
+</div>

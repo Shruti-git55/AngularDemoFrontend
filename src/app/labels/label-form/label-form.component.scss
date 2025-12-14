@@ -1,0 +1,24 @@
+.label-color-picker {
+  height: 32px;
+  width: 100%;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+/* Chrome, Edge, Safari */
+.label-color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.label-color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 6px;
+}
+
+/* Firefox */
+.label-color-picker::-moz-color-swatch {
+  border: none;
+  border-radius: 6px;
+}

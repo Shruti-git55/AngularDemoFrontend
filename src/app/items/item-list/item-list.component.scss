@@ -1,0 +1,25 @@
+.label-badge {
+  cursor: pointer;
+  color: #fff;
+}
+
+.clear-filter {
+  cursor: pointer;
+
+  &.inactive {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.grid-container {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.label-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}

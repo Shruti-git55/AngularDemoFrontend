@@ -1,0 +1,14 @@
+{
+  "/api/labels": "/labels",
+  "/api/labels/:id": "/labels/:id",
+
+  "/api/items": "/items",
+  "/api/items/:id": "/items/:id",
+  "/api/items/filter/:labelId": "/items",
+
+  "/api/labels/assign": "/assign",
+  "/api/labels/remove": "/remove",
+
+  "/api/labels/assign/batch": "/assignBatch",
+  "/api/labels/remove/batch": "/removeBatch"
+}

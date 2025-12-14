@@ -1,0 +1,153 @@
+{
+  "labels": [
+    {
+      "id": 1,
+      "name": "Work",
+      "color": "#1E90FF"
+    },
+    {
+      "id": 2,
+      "name": "Personal",
+      "color": "#32CD32"
+    },
+    {
+      "id": 3,
+      "name": "Important",
+      "color": "#FF4500"
+    },
+    {
+      "id": 4,
+      "name": "Finance",
+      "color": "#FFD700"
+    },
+    {
+      "name": "Test",
+      "color": "#b7b29f",
+      "id": 5
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "subject": "Complete Project Documentation",
+      "body": "Please finalize documentation by EOD.",
+      "itemLabels": [
+        {
+          "itemId": 1,
+          "labelId": 1,
+          "label": {
+            "id": 1,
+            "name": "Work",
+            "color": "#1E90FF"
+          }
+        },
+        {
+          "itemId": 1,
+          "labelId": 3,
+          "label": {
+            "id": 3,
+            "name": "Important",
+            "color": "#FF4500"
+          }
+        },
+        {
+          "itemId": 1,
+          "labelId": 2,
+          "label": {
+            "id": 2,
+            "name": "Personal",
+            "color": "#32CD32"
+          }
+        },
+        {
+          "itemId": 1,
+          "labelId": 4,
+          "label": {
+            "id": 4,
+            "name": "Finance",
+            "color": "#FFD700"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "subject": "Dinner Tonight?",
+      "body": "Let’s go out for dinner.",
+      "itemLabels": [
+        {
+          "itemId": 2,
+          "labelId": 2,
+          "label": {
+            "id": 2,
+            "name": "Personal",
+            "color": "#32CD32"
+          }
+        }
+      ]
+    }
+  ],
+  "assignBatch": [
+    {
+      "id": 1,
+      "request": {
+        "labelId": 1,
+        "itemIds": [
+          2,
+          3,
+          5
+        ]
+      },
+      "response": {
+        "status": "batch assigned",
+        "labelId": 1,
+        "itemIds": [
+          2,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "labelId": "4",
+      "itemIds": [
+        1
+      ],
+      "id": 2
+    }
+  ],
+  "removeBatch": [
+    {
+      "id": 1,
+      "request": {
+        "labelId": 4,
+        "itemIds": [
+          3
+        ]
+      },
+      "response": {
+        "status": "batch removed",
+        "labelId": 4,
+        "itemIds": [
+          3
+        ]
+      }
+    }
+  ],
+  "assign": [
+    {
+      "id": 1,
+      "itemId": 4,
+      "labelId": 3,
+      "status": "assigned"
+    }
+  ],
+  "remove": [
+    {
+      "id": 1,
+      "itemId": 1,
+      "labelId": 3,
+      "status": "removed"
+    }
+  ]
+}

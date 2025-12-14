@@ -1,0 +1,16 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; overflow: hidden; }
+
+.ag-row {
+  z-index: 0;
+}
+/* Increase z-index for the focused row to bring its dropdown to the front */
+.ag-row.ag-row-focus {
+  z-index: 999;
+}
+/* Optionally, ensure cell and row containers can have visible overflow */
+.ag-cell {
+  overflow: visible !important;
+}

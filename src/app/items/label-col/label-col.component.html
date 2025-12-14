@@ -1,0 +1,28 @@
+<div class="d-flex align-items-center gap-2 flex-wrap py-2">
+    @for (label of availableLabels; track $index) {
+    <span class="label-chip d-inline-flex align-items-center gap-1 lh-base" [style.background-color]="label.color">
+        {{ label.name }}
+
+        <button type="button" class="close close-btn" aria-label="Close" [style.color]="label.color"
+            [style.background]="'#fffc'" (click)="removeLabel($event, label)"> <span aria-hidden="true">&times;</span>
+        </button>
+    </span>
+    }
+
+    @if (labels().length > 0) {
+    <div class="d-inline-block lh-base">
+        <i class="bi bi-plus add-label-icon" data-bs-toggle="dropdown" aria-expanded="false"></i>
+
+        <ul class="dropdown-menu">
+            @for (label of labels(); track $index) {
+            <li>
+                <button class="dropdown-item" type="button" (click)="addLabel(label, $event)">
+                    <span class="label-dot" [style.background-color]="label.color"></span>
+                    {{ label.name }}
+                </button>
+            </li>
+            }
+        </ul>
+    </div>
+    }
+</div>
